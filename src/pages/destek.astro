@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { siteConfig, isVerifiedHttpsUrl } from '../data/site';
+---
+
+<Base
+  title="Destek"
+  description="BEÜN Academy kurulum soruları, yardım kaynakları ve doğrulanmış destek kanallarını incele."
+>
+  <div class="shell page prose">
+    <div class="eyebrow">YARDIM</div>
+    <h1>Destek</h1>
+    <p class="lead">Kurulum ve sürüm sorularına yanıt bul.</p>
+    <a class="button primary" href="/sss/">
+      Sıkça sorulan sorular
+    </a>
+    <h2>İletişim</h2>
+    {siteConfig.supportEmail && (
+      <p>
+        <a href={'mailto:' + siteConfig.supportEmail}>{siteConfig.supportEmail}</a>
+      </p>
+    )}
+    {isVerifiedHttpsUrl(siteConfig.supportUrl) && (
+      <p>
+        <a href={siteConfig.supportUrl}>Destek portalı</a>
+      </p>
+    )}
+    {!siteConfig.supportEmail && !siteConfig.supportUrl && (
+      <p>Doğrulanmış destek kanalı henüz paylaşılmadı.</p>
+    )}
+  </div>
+</Base>

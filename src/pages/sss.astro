@@ -1,0 +1,22 @@
+﻿---
+import Base from '../layouts/Base.astro';
+import { FAQ_ITEMS, FAQ_CATEGORIES } from '../data/faq';
+import FaqList from '../components/FaqList.astro';
+---
+
+<Base
+  title="Sıkça Sorulan Sorular"
+  description="BEÜN Academy kurulumu, güncellemeler ve dosya doğrulaması hakkında sık sorulan soruların yanıtları."
+>
+  <div class="shell page prose">
+    <div class="eyebrow">YARDIM</div>
+    <h1>Sıkça sorulan sorular</h1>
+    <p class="lead">Kurulum, güncelleme ve doğrulama hakkında yanıtlar.</p>
+    {FAQ_CATEGORIES.map((category) => (
+      <section>
+        <h2>{category}</h2>
+        <FaqList items={FAQ_ITEMS.filter((f) => f.category === category)} />
+      </section>
+    ))}
+  </div>
+</Base>

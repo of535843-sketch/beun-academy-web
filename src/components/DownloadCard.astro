@@ -1,0 +1,129 @@
+---
+import { type PlatformDownload } from '../data/downloads';
+import { isDownloadActive, formatFileSize } from '../utils/validate-download';
+import { formatDateTurkish } from '../utils/format-date';
+import Visual from './Visual.astro';
+interface Props {
+  download: PlatformDownload;
+}
+const { download: d } = Astro.props;
+const active = isDownloadActive(d);
+---
+
+<article class="feature-card download-card" id={d.platform}>
+  <div class="platform-banner" aria-hidden="true">
+    <span class="icon-box">
+      <Visual name={d.platform === 'android' ? 'android' : 'windows'} size={40} />
+    </span>
+    <span class="platform-rings"></span>
+  </div>
+  <div class="download-heading">
+    <h2>{d.title}</h2>
+    <span class="tag">
+      {active
+        ? 'İndirilebilir'
+        : d.status === 'available'
+          ? 'Doğrulama bekleniyor'
+          : d.statusSummary}
+    </span>
+  </div>
+  <p>
+    {active
+      ? d.note
+      : d.platform === 'android'
+        ? 'Android APK paketi doğrulandığında bu alanda sunulacak.'
+        : 'Windows kurulum paketi yayımlandığında sürüm bilgileri burada yer alacak.'}
+  </p>
+  {active && d.downloadUrl ? (
+    <>
+      <dl class="release-meta">
+        <dt>Sürüm</dt>
+        <dd>{d.version}</dd>
+        <dt>Yayın tarihi</dt>
+        <dd>{formatDateTurkish(d.publishedAt)}</dd>
+        <dt>Dosya</dt>
+        <dd>{d.fileName}</dd>
+        <dt>Boyut</dt>
+        <dd>{formatFileSize(d.fileSizeBytes)}</dd>
+        <dt>Kanal</dt>
+        <dd>{d.releaseChannel === 'stable' ? 'Kararlı' : d.releaseChannel}</dd>
+        <dt>Kaynak</dt>
+        <dd>{new URL(d.downloadUrl).hostname}</dd>
+        {d.minimumOs && (
+          <>
+            <dt>Minimum işletim sistemi</dt>
+            <dd>{d.minimumOs}</dd>
+          </>
+        )}
+        {d.architecture && (
+          <>
+            <dt>Mimari</dt>
+            <dd>{d.architecture}</dd>
+          </>
+        )}
+        <dt>İmza</dt>
+        <dd>
+          {d.signatureStatus === 'signed'
+            ? 'İmzalı'
+            : d.signatureStatus === 'unsigned'
+              ? 'İmzasız'
+              : 'Bilinmiyor'}
+        </dd>
+        <dt>SHA-256</dt>
+        <dd>
+          <code>{d.sha256}</code>
+        </dd>
+      </dl>
+      <button class="button" type="button" data-copy={d.sha256}>
+        SHA-256 kopyala
+      </button>
+      <span class="copy-status" role="status"></span>
+      <a class="button primary" href={d.downloadUrl}>
+        {d.platform === 'android' ? 'Android APK indir' : 'Windows kurulumunu indir'}
+      </a>
+      {d.releaseNotesUrl && (
+        <a class="text-link" href={d.releaseNotesUrl} rel="noopener noreferrer">
+          Sürüm notları →
+        </a>
+      )}
+    </>
+  ) : (
+    <div class="download-actions">
+      <button class="button" disabled>
+        İndirme kullanılamıyor
+      </button>
+    </div>
+  )}
+</article>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const status = button.nextElementSibling;
+      const value = button.dataset.copy || '';
+      try {
+        if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(value);
+        if (status) status.textContent = 'Kopyalandı.';
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = value;
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.append(field);
+        field.select();
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch {
+          /* Manual copy remains available. */
+        }
+        field.remove();
+        button.focus();
+        if (status)
+          status.textContent = copied
+            ? 'Kopyalandı.'
+            : 'Kopyalanamadı. SHA-256 metnini seçerek kopyalayın.';
+      }
+    });
+  });
+</script>

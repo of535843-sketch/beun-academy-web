@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Kanonik alan adı (ör. https://...) doğrulandığında aşağıdaki satırın yorumunu kaldırıp güncel URL ile değiştirin.
+# Sitemap: https://<dogrulanmis-alan-adi>/sitemap-index.xml

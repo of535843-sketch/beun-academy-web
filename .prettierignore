@@ -1,0 +1,11 @@
+node_modules
+dist
+.astro
+.netlify
+coverage
+playwright-report
+test-results
+blob-report
+package-lock.json
+docs/sources/
+lighthouse-*.json

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200" role="img" aria-labelledby="p2-title p2-desc">
+  <title id="p2-title">BEÜN Academy mimari önizleme kompozisyonu 02</title>
+  <desc id="p2-desc">Abstract geometric editorial placeholder composition awaiting real BEÜN Academy mobile application screenshots. Contains no simulated mobile UI, data, or product screen.</desc>
+  <rect width="900" height="1200" fill="#FFFFFF" />
+  <rect x="24" y="24" width="852" height="1152" rx="28" fill="#F6F8FC" stroke="#E5EAF2" stroke-width="2" />
+
+  <!-- Subtle architectural grid -->
+  <g stroke="#E5EAF2" stroke-width="1">
+    <line x1="225" y1="24" x2="225" y2="1040" />
+    <line x1="450" y1="24" x2="450" y2="1040" />
+    <line x1="675" y1="24" x2="675" y2="1040" />
+    <line x1="24" y1="300" x2="876" y2="300" />
+    <line x1="24" y1="540" x2="876" y2="540" />
+    <line x1="24" y1="780" x2="876" y2="780" />
+  </g>
+
+  <!-- Abstract layered architectural planes -->
+  <g>
+    <rect x="225" y="290" width="330" height="390" rx="24" fill="#EEF3FB" stroke="#C7D6F0" stroke-width="2" />
+    <rect x="345" y="360" width="330" height="390" rx="24" fill="#FFFFFF" stroke="#0032A0" stroke-opacity="0.24" stroke-width="2" />
+    <rect x="405" y="420" width="210" height="18" rx="9" fill="#0032A0" />
+    <rect x="405" y="460" width="150" height="12" rx="6" fill="#C7D6F0" />
+    <rect x="405" y="488" width="180" height="12" rx="6" fill="#E5EAF2" />
+    <circle cx="420" cy="665" r="10" fill="#E30A17" />
+    <line x1="448" y1="665" x2="615" y2="665" stroke="#C7D6F0" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  <!-- Minimal top index marker -->
+  <g>
+    <rect x="72" y="76" width="56" height="4" rx="2" fill="#0032A0" />
+    <text x="72" y="114" fill="#475569" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="2">02 · GÖRSEL ALAN</text>
+  </g>
+
+  <!-- Honest editorial footer label -->
+  <line x1="72" y1="1038" x2="828" y2="1038" stroke="#E5EAF2" stroke-width="2" />
+  <text x="72" y="1090" fill="#14213D" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="24" font-weight="600">Mimari önizleme kartı</text>
+  <text x="72" y="1126" fill="#475569" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="400">Gerçek uygulama ekran görüntüleri bekleniyor</text>
+</svg>

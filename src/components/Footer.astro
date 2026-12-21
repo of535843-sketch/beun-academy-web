@@ -1,0 +1,39 @@
+---
+import { getFooterGroups } from '../data/navigation';
+---
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div>
+        <a class="wordmark" href="/">
+          <img
+            class="official-mark"
+            src="/images/brand/beun-official-logo.svg"
+            alt=""
+            width="44"
+            height="44"
+          />
+          <span>
+            BEÜN <b>Academy</b>
+          </span>
+        </a>
+        <p>Tanıtım, duyuru ve indirme merkezi.</p>
+      </div>
+      {getFooterGroups()
+        .filter((group) => group.links.length > 0)
+        .map((group) => (
+          <div>
+            <h2>{group.title}</h2>
+            {group.links.map((link) => (
+              <a href={link.href} rel={link.external ? 'noopener noreferrer' : undefined}>
+                {link.label}
+              </a>
+            ))}
+            {group.note && <p>{group.note}</p>}
+          </div>
+        ))}
+    </div>
+    <div class="footer-end">© {new Date().getFullYear()} BEÜN Academy</div>
+  </div>
+</footer>

@@ -1,0 +1,87 @@
+---
+import { getHeaderNavItems, getOptionalAdminNavItem, PRIMARY_CTA } from '../data/navigation';
+import Visual from './Visual.astro';
+const path = Astro.url.pathname;
+const admin = getOptionalAdminNavItem();
+---
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="wordmark" href="/" aria-label="BEÜN Academy ana sayfa">
+      <img
+        class="official-mark"
+        src="/images/brand/beun-official-logo.svg"
+        alt=""
+        width="44"
+        height="44"
+      />
+      <span>
+        BEÜN <b>Academy</b>
+      </span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      Menü <span aria-hidden="true">☰</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Ana navigasyon">
+      {getHeaderNavItems().map((item) => (
+        <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))}
+      {admin && (
+        <a href={admin.href} rel="noopener noreferrer">
+          {admin.label}
+        </a>
+      )}
+      <a class="button primary nav-cta" href={PRIMARY_CTA.href}>
+        <Visual name="download" size={18} />
+        {PRIMARY_CTA.label}
+      </a>
+    </nav>
+  </div>
+</header>
+<noscript>
+  <style is:inline>
+    @media (max-width: 880px) {
+      .site-header .menu-toggle {
+        display: none;
+      }
+      .site-header .header-inner {
+        flex-wrap: wrap;
+        padding-block: 12px;
+      }
+      .site-header .site-nav {
+        display: flex;
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 0;
+        border: 0;
+      }
+    }
+  </style>
+</noscript>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.querySelector<HTMLElement>('.site-nav');
+  const close = () => {
+    toggle?.setAttribute('aria-expanded', 'false');
+    nav?.classList.remove('open');
+  };
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    nav?.classList.toggle('open', open);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      close();
+      toggle.focus();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (e.target instanceof Node && !document.querySelector('.site-header')?.contains(e.target))
+      close();
+  });
+</script>

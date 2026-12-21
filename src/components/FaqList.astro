@@ -1,0 +1,16 @@
+---
+import { type FaqItem } from '../data/faq';
+interface Props {
+  items: readonly FaqItem[];
+}
+const { items } = Astro.props;
+---
+
+<div class="faq-group">
+  {items.map((f) => (
+    <details id={f.id}>
+      <summary>{f.question}</summary>
+      <p>{f.answer}</p>
+    </details>
+  ))}
+</div>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200" role="img" aria-labelledby="p1-title p1-desc">
+  <title id="p1-title">BEÜN Academy mimari önizleme kompozisyonu 01</title>
+  <desc id="p1-desc">Abstract geometric editorial placeholder composition awaiting real BEÜN Academy mobile application screenshots. Contains no simulated mobile UI, data, or product screen.</desc>
+  <rect width="900" height="1200" fill="#FFFFFF" />
+  <rect x="24" y="24" width="852" height="1152" rx="28" fill="#F6F8FC" stroke="#E5EAF2" stroke-width="2" />
+
+  <!-- Subtle architectural grid -->
+  <g stroke="#E5EAF2" stroke-width="1">
+    <line x1="225" y1="24" x2="225" y2="1040" />
+    <line x1="450" y1="24" x2="450" y2="1040" />
+    <line x1="675" y1="24" x2="675" y2="1040" />
+    <line x1="24" y1="300" x2="876" y2="300" />
+    <line x1="24" y1="540" x2="876" y2="540" />
+    <line x1="24" y1="780" x2="876" y2="780" />
+  </g>
+
+  <!-- Abstract geometric academic prism composition -->
+  <g>
+    <circle cx="450" cy="495" r="240" fill="#EEF3FB" />
+    <circle cx="450" cy="495" r="180" fill="none" stroke="#C7D6F0" stroke-width="2" />
+    <polygon points="450,245 645,585 255,585" fill="#FFFFFF" stroke="#C7D6F0" stroke-width="2" />
+    <polygon points="450,245 645,585 450,585" fill="#0032A0" fill-opacity="0.08" />
+    <rect x="330" y="615" width="240" height="16" rx="8" fill="#0032A0" />
+    <rect x="378" y="655" width="144" height="10" rx="5" fill="#C7D6F0" />
+    <circle cx="645" cy="300" r="12" fill="#E30A17" />
+  </g>
+
+  <!-- Minimal top index marker -->
+  <g>
+    <rect x="72" y="76" width="56" height="4" rx="2" fill="#0032A0" />
+    <text x="72" y="114" fill="#475569" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="2">01 · GÖRSEL ALAN</text>
+  </g>
+
+  <!-- Honest editorial footer label -->
+  <line x1="72" y1="1038" x2="828" y2="1038" stroke="#E5EAF2" stroke-width="2" />
+  <text x="72" y="1090" fill="#14213D" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="24" font-weight="600">Mimari önizleme kartı</text>
+  <text x="72" y="1126" fill="#475569" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="400">Gerçek uygulama ekran görüntüleri bekleniyor</text>
+</svg>

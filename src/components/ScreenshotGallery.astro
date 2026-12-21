@@ -1,0 +1,23 @@
+---
+import { APP_SCREENSHOTS } from '../data/screenshots';
+import { siteConfig } from '../data/site';
+---
+
+{siteConfig.hasOfficialAssets.screenshots && APP_SCREENSHOTS.length > 0 && (
+  <section class="section">
+    <div class="shell">
+      <div class="section-heading">
+        <div class="eyebrow">UYGULAMA</div>
+        <h2>Uygulamadan görüntüler</h2>
+      </div>
+      <div class="feature-grid">
+        {APP_SCREENSHOTS.map((image) => (
+          <figure>
+            <img src={image.src} alt={image.alt} loading="lazy" />
+            <figcaption>{image.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

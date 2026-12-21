@@ -1,0 +1,43 @@
+﻿---
+import Base from '../layouts/Base.astro';
+import DownloadCard from '../components/DownloadCard.astro';
+import ProductStage from '../components/ProductStage.astro';
+import { DOWNLOAD_LIST } from '../data/downloads';
+---
+
+<Base
+  title="İndirme Merkezi"
+  description="BEÜN Academy Android ve Windows sürümlerinin durumunu, dosya bilgilerini ve doğrulama adımlarını incele."
+>
+  <div class="shell page">
+    <div class="product-page-intro">
+      <div class="page-intro">
+        <h1>İndirme merkezi</h1>
+        <p class="lead">Cihazına uygun sürümün durumunu ve doğrulama bilgilerini incele.</p>
+      </div>
+      <ProductStage />
+    </div>
+    <div class="feature-grid two">
+      {DOWNLOAD_LIST.map((d) => (
+        <DownloadCard download={d} />
+      ))}
+    </div>
+    <div class="verification-guide">
+      <div>
+        <h2>Dosyayı doğrula</h2>
+        <p>
+          İndirdiğin dosyanın SHA-256 değerini yayımlanan değerle karşılaştır. Değerler eşleşmiyorsa
+          dosyayı kullanma.
+        </p>
+      </div>
+      <div>
+        <h3>Doğrulama adımları</h3>
+        <p>Windows’ta dosya adını kullanarak özeti hesaplayabilirsin.</p>
+        <code>certutil -hashfile dosya.apk SHA256</code>
+        <a class="text-link" href="/sss/">
+          Doğrulama hakkında SSS →
+        </a>
+      </div>
+    </div>
+  </div>
+</Base>

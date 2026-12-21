@@ -1,0 +1,167 @@
+---
+import { siteConfig } from '../data/site';
+import { APP_SCREENSHOTS } from '../data/screenshots';
+const approvedScreenshot = siteConfig.hasOfficialAssets.screenshots
+  ? APP_SCREENSHOTS[0]?.src
+  : undefined;
+---
+
+<div class="product-experience">
+  <div
+    class="product-stage"
+    data-product-stage
+    data-screenshot={approvedScreenshot}
+    aria-hidden="true"
+  >
+    <div class="stage-grid"></div>
+    <img
+      class="stage-fallback"
+      src="/images/ui/academic-devices-render.webp"
+      alt=""
+      width="720"
+      height="540"
+      fetchpriority="high"
+    />
+    <div class="stage-canvas" data-stage-canvas></div>
+  </div>
+  <button class="stage-toggle" type="button" disabled>
+    3D görünümü aç
+  </button>
+  <span class="stage-feedback" role="status"></span>
+</div>
+<noscript>
+  <style is:inline>
+    .stage-toggle {
+      display: none !important;
+    }
+  </style>
+</noscript>
+<script>
+  const stage = document.querySelector<HTMLElement>('[data-product-stage]');
+  const toggle = document.querySelector<HTMLButtonElement>('.stage-toggle');
+  const feedback = document.querySelector<HTMLElement>('.stage-feedback');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let cleanup: (() => void) | undefined;
+  let loading = false;
+  let inView = false;
+  let webglUnavailable = false;
+  let optedIn = false;
+  const quality = () => {
+    const device = navigator as Navigator & {
+      deviceMemory?: number;
+      connection?: { saveData?: boolean };
+    };
+    if (
+      reduced.matches ||
+      device.connection?.saveData ||
+      (device.deviceMemory ?? 4) <= 2 ||
+      (device.hardwareConcurrency || 4) <= 2
+    )
+      return null;
+    return matchMedia('(pointer: fine) and (min-width: 1050px)').matches
+      ? ('full' as const)
+      : ('lite' as const);
+  };
+  let mountedQuality: ReturnType<typeof quality> = null;
+  async function update() {
+    const tier = quality();
+    if (toggle) {
+      toggle.disabled = !tier || webglUnavailable;
+      toggle.textContent =
+        !tier || webglUnavailable
+          ? '3D görünüm kullanılamıyor'
+          : optedIn
+            ? '3D görünümü kapat'
+            : '3D görünümü aç';
+    }
+    if (!stage || !tier || (mountedQuality && mountedQuality !== tier)) {
+      cleanup?.();
+      cleanup = undefined;
+      mountedQuality = null;
+      if (!tier) return;
+    }
+    if (!stage || !inView || !tier) return;
+    if (tier === 'lite' && !optedIn) return;
+    if (cleanup || loading || webglUnavailable) return;
+    const canvas = document.createElement('canvas');
+    let context: WebGL2RenderingContext | null;
+    try {
+      context = canvas.getContext('webgl2', {
+        alpha: true,
+        antialias: tier === 'full',
+        powerPreference: 'low-power',
+      });
+    } catch {
+      webglUnavailable = true;
+      optedIn = false;
+      if (toggle) {
+        toggle.disabled = true;
+        toggle.textContent = '3D görünüm kullanılamıyor';
+      }
+      if (feedback) feedback.textContent = '3D görünüm bu cihazda kullanılamıyor.';
+      return;
+    }
+    if (!context) {
+      webglUnavailable = true;
+      optedIn = false;
+      if (toggle) {
+        toggle.disabled = true;
+        toggle.textContent = '3D görünüm kullanılamıyor';
+      }
+      if (feedback) feedback.textContent = '3D görünüm bu cihazda kullanılamıyor.';
+      return;
+    }
+    let transferred = false;
+    loading = true;
+    if (optedIn && feedback) feedback.textContent = '3D görünüm yükleniyor.';
+    try {
+      const { mountHeroScene } = await import('../scripts/hero-scene');
+      if (quality() === tier && inView && (tier === 'full' || optedIn)) {
+        cleanup = mountHeroScene(stage, tier, canvas, context);
+        transferred = true;
+        mountedQuality = tier;
+        if (optedIn && feedback) feedback.textContent = '3D görünüm açıldı.';
+      }
+    } catch {
+      webglUnavailable = true;
+      optedIn = false;
+      if (toggle) {
+        toggle.disabled = true;
+        toggle.textContent = '3D görünüm kullanılamıyor';
+      }
+      if (feedback) feedback.textContent = '3D görünüm bu cihazda kullanılamıyor.';
+    } finally {
+      if (!transferred) context.getExtension('WEBGL_lose_context')?.loseContext();
+      loading = false;
+      if (inView && quality() !== tier) void update();
+    }
+  }
+  toggle?.addEventListener('click', () => {
+    optedIn = !optedIn;
+    if (!optedIn && mountedQuality === 'lite') {
+      cleanup?.();
+      cleanup = undefined;
+      mountedQuality = null;
+    }
+    if (feedback) feedback.textContent = '';
+    void update();
+  });
+  if (stage) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0].isIntersecting;
+        if (inView) void update();
+      },
+      { rootMargin: '120px' },
+    );
+    observer.observe(stage);
+    reduced.addEventListener('change', update);
+    window.addEventListener('resize', update, { passive: true });
+    window.addEventListener('pagehide', (event) => {
+      if (!event.persisted) {
+        cleanup?.();
+        observer.disconnect();
+      }
+    });
+  }
+</script>

@@ -1,0 +1,215 @@
+/* ==========================================================================
+   BEÜN Academy — Design System Tokens
+   Central single source of truth for colors, typography, spacing, radii,
+   elevation, layout, z-index, and motion.
+   Never scatter raw hex values inside components or page templates.
+
+   WCAG 2.2 AA Contrast Verification (calculated via sRGB relative luminance):
+   - --color-text-primary (#14213D) on --color-surface (#FFFFFF):       15.97:1 [PASS AA/AAA]
+   - --color-text-primary (#14213D) on --color-bg (#F6F8FC):            15.02:1 [PASS AA/AAA]
+   - --color-text-primary (#14213D) on --color-surface-muted (#F1F5F9): 14.58:1 [PASS AA/AAA]
+   - --color-text-secondary (#475569) on --color-surface (#FFFFFF):      7.58:1 [PASS AA/AAA]
+   - --color-text-secondary (#475569) on --color-bg (#F6F8FC):           7.13:1 [PASS AA/AAA]
+   - --color-text-secondary (#475569) on --color-surface-muted (#F1F5F9):6.92:1 [PASS AA]
+   - --color-text-secondary (#475569) on --color-brand-primary-soft:     6.80:1 [PASS AA]
+   - --color-text-muted (#526074) on --color-surface (#FFFFFF):          6.39:1 [PASS AA]
+   - --color-text-muted (#526074) on --color-bg (#F6F8FC):               6.01:1 [PASS AA]
+   - --color-text-muted (#526074) on --color-surface-muted (#F1F5F9):    5.84:1 [PASS AA]
+   - NOTE: Legacy slate #64748B on #F6F8FC is 4.48:1 (borderline FAIL AA
+     for normal text), so secondary/muted text uses #475569 / #526074.
+   - --color-brand-primary (#0032A0) on --color-surface (#FFFFFF):      10.69:1 [PASS AA/AAA]
+   - --color-brand-primary (#0032A0) on --color-bg (#F6F8FC):           10.06:1 [PASS AA/AAA]
+   - --color-brand-primary (#0032A0) on --color-brand-primary-soft:      9.60:1 [PASS AA/AAA]
+   - #FFFFFF on --color-brand-primary (#0032A0):                        10.69:1 [PASS AA/AAA]
+   - #FFFFFF on --color-brand-primary-hover (#00257A):                  13.59:1 [PASS AA/AAA]
+   - --color-brand-accent (#E30A17) on --color-surface (#FFFFFF):        4.86:1 [PASS AA]
+   - --color-brand-accent (#E30A17) on --color-bg (#F6F8FC):             4.57:1 [PASS AA]
+   - --color-success (#15803D) on --color-success-bg (#F0FDF4):          4.79:1 [PASS AA]
+   - --color-success-text (#166534) on --color-success-bg (#F0FDF4):     6.81:1 [PASS AA]
+   - --color-warning (#B45309) on --color-warning-bg (#FFFBEB):          4.84:1 [PASS AA]
+   - --color-warning-text (#78350F) on --color-warning-bg (#FFFBEB):     8.75:1 [PASS AA/AAA]
+   - --color-danger (#B42318) on --color-danger-bg (#FEF3F2):            6.05:1 [PASS AA]
+   - --color-danger-text (#991B1B) on --color-danger-bg (#FEF3F2):       7.64:1 [PASS AA/AAA]
+   - --color-border-strong (#7B8BA1) on --color-surface (#FFFFFF):       3.47:1 [PASS UI 1.4.11]
+   - --color-border-strong (#7B8BA1) on --color-bg (#F6F8FC):            3.26:1 [PASS UI 1.4.11]
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ------------------------------------------------------------------------
+     Brand Colors (Subject to final approval of official brand kit)
+     ------------------------------------------------------------------------ */
+  --color-brand-primary: #0032a0;
+  --color-brand-primary-hover: #00257a;
+  --color-brand-primary-active: #001d61;
+  --color-brand-primary-soft: #eef3fb;
+  --color-brand-primary-border: #c7d6f0;
+
+  /* Restrained accent only — never use as primary CTA fill */
+  --color-brand-accent: #e30a17;
+  --color-brand-accent-soft: #fef2f2;
+  --color-brand-accent-border: #fecaca;
+
+  /* ------------------------------------------------------------------------
+     Neutral & Surface Semantic Tokens
+     ------------------------------------------------------------------------ */
+  --color-bg: #f6f8fc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f5f9;
+  --color-surface-header: rgba(255, 255, 255, 0.94);
+
+  --color-text-primary: #14213d;
+  --color-text-secondary: #475569;
+  --color-text-muted: #526074;
+  --color-text-inverse: #ffffff;
+
+  --color-border: #e5eaf2;
+  --color-border-subtle: #edf1f7;
+  /* WCAG 1.4.11 non-text UI boundary (>= 3:1 against white & canvas) */
+  --color-border-strong: #7b8ba1;
+
+  --color-link: var(--color-brand-primary);
+  --color-link-hover: var(--color-brand-primary-hover);
+  --color-focus: var(--color-brand-primary);
+
+  /* ------------------------------------------------------------------------
+     Status Tokens
+     ------------------------------------------------------------------------ */
+  --color-success: #15803d;
+  --color-success-text: #166534;
+  --color-success-bg: #f0fdf4;
+  --color-success-border: #bbf7d0;
+
+  --color-warning: #b45309;
+  --color-warning-text: #92400e;
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #fde68a;
+
+  --color-danger: #b42318;
+  --color-danger-text: #991b1b;
+  --color-danger-bg: #fef3f2;
+  --color-danger-border: #fecaca;
+
+  --color-info: var(--color-brand-primary);
+  --color-info-text: var(--color-brand-primary-hover);
+  --color-info-bg: var(--color-brand-primary-soft);
+  --color-info-border: var(--color-brand-primary-border);
+
+  /* ------------------------------------------------------------------------
+     Typography (Turkish-complete font stacks)
+     ------------------------------------------------------------------------ */
+  --font-sans:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+  --font-mono:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
+
+  /* Controlled fluid type scale (320px -> 1440px) */
+  --text-xs: 0.75rem; /* 12px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-base: clamp(0.9375rem, 0.91rem + 0.14vw, 1rem); /* 15px -> 16px */
+  --text-md: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem); /* 16px -> 17px */
+  --text-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); /* 17px -> 19px */
+  --text-xl: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem); /* 20px -> 24px */
+  --text-2xl: clamp(1.5rem, 1.32rem + 0.8vw, 2rem); /* 24px -> 32px */
+  --text-3xl: clamp(1.75rem, 1.48rem + 1.2vw, 2.5rem); /* 28px -> 40px */
+  --text-hero: clamp(2rem, 1.55rem + 2.1vw, 3.25rem); /* 32px -> 52px */
+
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  --leading-tight: 1.12;
+  --leading-snug: 1.25;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.68;
+
+  --tracking-tight: -0.025em;
+  --tracking-snug: -0.015em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.04em;
+
+  /* ------------------------------------------------------------------------
+     Spacing Scale (4px / 8px base grid)
+     ------------------------------------------------------------------------ */
+  --space-0: 0;
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-5: 1.25rem; /* 20px */
+  --space-6: 1.5rem; /* 24px */
+  --space-8: 2rem; /* 32px */
+  --space-10: 2.5rem; /* 40px */
+  --space-12: 3rem; /* 48px */
+  --space-14: 3.5rem; /* 56px */
+  --space-16: 4rem; /* 64px */
+  --space-20: 5rem; /* 80px */
+  --space-24: 6rem; /* 96px */
+
+  /* ------------------------------------------------------------------------
+     Layout & Container Measures
+     ------------------------------------------------------------------------ */
+  --container-max: 1160px;
+  --container-narrow: 760px;
+  --measure-prose: 68ch;
+  --container-pad: clamp(1rem, 3.5vw, 2rem);
+  --header-height: 72px;
+  --touch-target: 44px;
+
+  /* ------------------------------------------------------------------------
+     Radii
+     ------------------------------------------------------------------------ */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* ------------------------------------------------------------------------
+     Elevation (Subtle, low-contrast — borders carry primary hierarchy)
+     ------------------------------------------------------------------------ */
+  --shadow-none: none;
+  --shadow-xs: 0 1px 2px rgba(20, 33, 61, 0.04);
+  --shadow-sm: 0 1px 3px rgba(20, 33, 61, 0.05), 0 1px 2px rgba(20, 33, 61, 0.03);
+  --shadow-md: 0 4px 14px rgba(20, 33, 61, 0.06), 0 1px 3px rgba(20, 33, 61, 0.04);
+  --shadow-lg: 0 12px 28px rgba(20, 33, 61, 0.08), 0 2px 6px rgba(20, 33, 61, 0.04);
+
+  /* Focus ring */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+
+  /* ------------------------------------------------------------------------
+     Z-Index Scale
+     ------------------------------------------------------------------------ */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 100;
+  --z-overlay: 200;
+  --z-drawer: 300;
+  --z-modal: 400;
+  --z-skip: 1000;
+
+  /* ------------------------------------------------------------------------
+     Transitions (Short, purposeful micro-interactions)
+     ------------------------------------------------------------------------ */
+  --duration-fast: 150ms;
+  --duration-base: 190ms;
+  --duration-slow: 220ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  --transition-colors:
+    color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+  --transition-interactive:
+    color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}

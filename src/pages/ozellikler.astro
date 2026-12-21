@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Visual from '../components/Visual.astro';
+import ProductStage from '../components/ProductStage.astro';
+import { FEATURE_SECTIONS } from '../data/features';
+const icons: Record<string, string> = {
+  'shield-check': 'shield',
+  megaphone: 'megaphone',
+  'help-circle': 'help',
+  smartphone: 'phone',
+};
+---
+
+<Base
+  title="Özellikler"
+  description="BEÜN Academy tanıtım sitesinin indirme, duyuru ve destek özelliklerini incele."
+>
+  <div class="shell page">
+    <div class="product-page-intro">
+      <div class="page-intro">
+        <h1>Özellikler</h1>
+        <p class="lead">BEÜN Academy tanıtım ve indirme merkezini keşfet.</p>
+      </div>
+      <ProductStage />
+    </div>
+    <div class="editorial-list">
+      {FEATURE_SECTIONS.map((f) => (
+        <article class="editorial-row">
+          <span class="icon-box">
+            <Visual name={icons[f.icon]} />
+          </span>
+          <div>
+            <h2>{f.title}</h2>
+            <p>{f.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="actions">
+      <a class="button primary" href="/indir/">
+        İndirme merkezi <Visual name="arrow" size={18} />
+      </a>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,16 @@
+---
+import { resolveAnnouncementSlug, type AnnouncementEntry } from '../utils/announcements';
+import { formatDateTurkish } from '../utils/format-date';
+interface Props {
+  entry: AnnouncementEntry;
+}
+const { entry: n } = Astro.props;
+---
+
+<a class="feature-card" href={'/duyurular/' + resolveAnnouncementSlug(n) + '/'}>
+  <span class="tag">{n.data.category}</span>
+  <p>{formatDateTurkish(n.data.date)}</p>
+  <h2>{n.data.title}</h2>
+  <p>{n.data.summary}</p>
+  <span class="text-link">Duyuruyu oku →</span>
+</a>

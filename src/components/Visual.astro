@@ -1,0 +1,35 @@
+---
+interface Props {
+  name: string;
+  size?: number;
+}
+const { name, size = 24 } = Astro.props;
+const paths: Record<string, string> = {
+  arrow: 'M5 12h14m-6-6 6 6-6 6',
+  download: 'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+  shield: 'M12 22s8-4 8-12V5l-8-3-8 3v5c0 8 8 12 8 12Zm-4-11 3 3 5-6',
+  megaphone: 'M3 10v4h4l11 5V5L7 10H3Zm4 4 2 6h3l-2-5',
+  help: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm-3-13a3 3 0 1 1 5 2c-2 1-2 2-2 4m0 3h.01',
+  phone: 'M7 2h10v20H7zM10 18h4',
+  android: 'M4 11a8 8 0 0 1 16 0H4Zm2 2v6h12v-6M8 19v3m8-3v3M7 4 5 2m12 2 2-2M8 8h.01M16 8h.01',
+  link: 'M10 13a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2m2 6a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2',
+  signature: 'M4 19h16M5 15l10-10 4 4L9 19H5v-4Zm8-8 4 4',
+  hash: 'M9 3 6 21m12-18-3 18M3 9h18M2 15h18',
+  windows: 'M3 4h8v7H3zm10 0h8v7h-8zM3 13h8v7H3zm10 0h8v7h-8z',
+  book: 'M12 6c-3-3-7-3-10-2v14c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2Zm0 0v14',
+};
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <path d={paths[name] || paths.book} />
+</svg>

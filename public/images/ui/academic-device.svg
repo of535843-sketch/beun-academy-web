@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" fill="none">
+<defs>
+ <linearGradient id="body" x1="220" y1="80" x2="500" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#9fb9e9"/><stop offset=".23" stop-color="#526c9c"/><stop offset=".58" stop-color="#22365b"/><stop offset="1" stop-color="#0b1833"/></linearGradient>
+ <linearGradient id="screen" x1="230" y1="90" x2="490" y2="410" gradientUnits="userSpaceOnUse"><stop stop-color="#344e81"/><stop offset=".48" stop-color="#182b50"/><stop offset="1" stop-color="#0d1934"/></linearGradient>
+ <linearGradient id="paper" x1="90" y1="320" x2="340" y2="465" gradientUnits="userSpaceOnUse"><stop stop-color="#fff9e9"/><stop offset="1" stop-color="#b6c7e4"/></linearGradient>
+ <linearGradient id="cover" x1="80" y1="300" x2="350" y2="470" gradientUnits="userSpaceOnUse"><stop stop-color="#668cff"/><stop offset=".5" stop-color="#2254cf"/><stop offset="1" stop-color="#123579"/></linearGradient>
+ <filter id="shadow" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="19"/></filter>
+</defs>
+<ellipse cx="373" cy="456" rx="234" ry="30" fill="#020919" opacity=".65" filter="url(#shadow)"/>
+<g transform="translate(32 2) rotate(12 424 240)">
+ <rect x="271" y="43" width="259" height="386" rx="28" fill="#08152b"/>
+ <rect x="263" y="36" width="259" height="386" rx="28" fill="url(#body)" stroke="#a6bce4" stroke-opacity=".7" stroke-width="2"/>
+ <rect x="273" y="47" width="239" height="364" rx="21" fill="#0b1730"/>
+ <rect x="280" y="55" width="225" height="347" rx="16" fill="url(#screen)"/>
+ <path d="M349 204l26 10 25-18v42l-25 18-26-10v-42zm26 10v42" stroke="#7899e2" stroke-opacity=".7" stroke-width="2"/>
+ <path d="M281 55h224v48L281 237z" fill="#a5baf2" opacity=".05"/>
+ <rect x="367" y="49" width="48" height="4" rx="2" fill="#435b82"/>
+ <path d="M388 224l23-14 23 14-23 14-23-14zm0 8 23 14 23-14" stroke="#8ca7e7" stroke-width="2" opacity=".6"/>
+</g>
+<g transform="matrix(1 .26 -.75 .43 219 174)">
+ <rect x="0" y="9" width="245" height="151" rx="12" fill="url(#body)"/>
+ <rect width="245" height="151" rx="12" fill="url(#body)" stroke="#afc9ed" stroke-width="2"/>
+ <rect x="6" y="6" width="233" height="139" rx="8" fill="#101e39"/>
+ <rect x="12" y="12" width="221" height="127" rx="5" fill="url(#screen)"/>
+ <path d="M106 57l17 6 17-12v29l-17 12-17-6z M123 63v29" stroke="#7899e2" stroke-width="1.5" opacity=".7"/>
+ <circle cx="238" cy="75" r="2" fill="#e30a17"/>
+</g>
+</svg>
